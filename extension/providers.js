@@ -113,7 +113,14 @@ const GEMINI = {
         const parts = [];
         if (turn.text) parts.push({ text: turn.text });
         for (const call of turn.toolCalls || []) {
-          parts.push({ functionCall: { name: call.name, args: call.args || {} } });
+          const part = { functionCall: { name: call.name, args: call.args || {} } };
+          // Gemini 3-family (thinking-enabled) models attach a thoughtSignature
+          // to each function-call part and require it echoed back verbatim on
+          // the next turn, or the API rejects the request with a 400.
+          if (call.meta && call.meta.thoughtSignature) {
+            part.thoughtSignature = call.meta.thoughtSignature;
+          }
+          parts.push(part);
         }
         contents.push({ role: "model", parts });
       } else if (turn.role === "tool_result") {
@@ -151,7 +158,12 @@ const GEMINI = {
     const text = parts.filter((p) => p.text).map((p) => p.text).join("");
     const toolCalls = parts
       .filter((p) => p.functionCall)
-      .map((p, i) => ({ id: `call-${i}`, name: p.functionCall.name, args: p.functionCall.args || {} }));
+      .map((p, i) => ({
+        id: `call-${i}`,
+        name: p.functionCall.name,
+        args: p.functionCall.args || {},
+        meta: p.thoughtSignature ? { thoughtSignature: p.thoughtSignature } : undefined
+      }));
     return { text, toolCalls };
   }
 };
