@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tab Grouper</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" width="20" height="20">
+      <span>Tab Grouper</span>
+    </div>
+    <button id="settingsToggle" type="button" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+      </svg>
+    </button>
+  </header>
+  <div class="accent-bar"></div>
+
+  <div id="settings" class="hidden">
+    <div class="field">
+      <label for="providerSelect">Provider</label>
+      <div class="cs" id="providerSelect">
+        <button type="button" class="cs-trigger">
+          <span class="cs-trigger-label"></span>
+          <svg class="cs-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="cs-list"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="apiKeyInput">API key</label>
+      <input id="apiKeyInput" type="password" placeholder="Paste your API key" autocomplete="off">
+      <div id="keyHelp" class="key-help"></div>
+    </div>
+    <div class="field">
+      <label for="modelSelect">Model</label>
+      <div class="model-row">
+        <div class="cs" id="modelSelect">
+          <button type="button" class="cs-trigger">
+            <span class="cs-trigger-label"></span>
+            <svg class="cs-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="cs-list"></div>
+        </div>
+        <button id="refreshModelsBtn" type="button">Refresh</button>
+      </div>
+      <div id="modelStatus" class="model-status"></div>
+    </div>
+    <button id="saveSettingsBtn" type="button" class="primary">Save</button>
+  </div>
+
+  <div id="messages">
+    <div id="emptyState" class="empty-state">
+      Ask me to group your open tabs — by topic, by site, or however you like.
+    </div>
+  </div>
+
+  <form id="chatForm">
+    <textarea id="chatInput" rows="1" placeholder="Message Tab Grouper…"></textarea>
+    <button id="sendBtn" type="submit" class="primary" aria-label="Send">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </form>
+
+<script src="dropdown.js"></script>
+<script src="providers.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
